@@ -12,19 +12,31 @@ import (
 	"strconv"
 )
 
+func getDivisors(n int) []int {
+	divisors := []int{}
+	for i := 1; i <= n/2; i++ {
+		if n%i == 0 {
+			divisors = append(divisors, i)
+		}
+	}
+	return divisors
+}
+
 func checkIfIdIsInvalid(id int) bool {
 	idStr := strconv.Itoa(id)
 	length := len(idStr)
 
-	if length%2 != 0 {
-		return false
+	lenghtDivisors := getDivisors(length)
+
+	for _, divisor := range lenghtDivisors {
+		substr := idStr[:divisor]
+		repeated := strings.Repeat(substr, length/divisor)
+		if repeated == idStr {
+			return true
+		}
 	}
-	midpoint := length / 2
 
-	firstHalf := idStr[:midpoint]
-	secondHalf := idStr[midpoint:]
-
-	return firstHalf == secondHalf
+	return false
 }
 
 func Solve() (int, error) {
