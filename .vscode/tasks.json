@@ -6,7 +6,7 @@
     {
       "label": "Run Solution for Day and Part",
       "type": "shell",
-      "command": "go run ./solutions/day${input:day}/solution${input:part}.go",
+      "command": "go run ./solutions/day${input:day}/solution.go",
       "problemMatcher": []
     }
   ],

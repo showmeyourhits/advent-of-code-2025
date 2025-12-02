@@ -5,6 +5,7 @@ import (
 	"bufio"
 	"fmt"
 	"log"
+	"math"
 	"os"
 	"strconv"
 )
@@ -14,7 +15,7 @@ const DIAL_START = 50
 const DIAL_CHECK_POINT = 0
 
 func SolvePart1() (int, error) {
-	file, err := os.Open("solutions/day1/inputs/input1.txt")
+	file, err := os.Open("solutions/day1/inputs/input.txt")
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -35,21 +36,36 @@ func SolvePart1() (int, error) {
 		distanceInt, err := strconv.ParseInt(distance, 10, 32)
 		actualDistance := distanceInt % TOTAL_DIAL_POSITIONS
 
+		// Handle rollover
+		timesAtCheckPoint += int(distanceInt / TOTAL_DIAL_POSITIONS)
+
 		if err != nil {
 			log.Fatal(err)
 		}
+
+		previousPosition := currentPosition
 
 		if direction == 'L' {
 			currentPosition -= actualDistance
 
 			if currentPosition < 0 {
 				currentPosition += TOTAL_DIAL_POSITIONS
+
+				if previousPosition != DIAL_CHECK_POINT {
+					fmt.Printf("Rollover occurred!\n")
+					timesAtCheckPoint++
+				}
 			}
 		}
 		if direction == 'R' {
 			currentPosition += actualDistance
 
 			if currentPosition >= TOTAL_DIAL_POSITIONS {
+				if math.Abs(float64(currentPosition)) != float64(TOTAL_DIAL_POSITIONS) {
+					fmt.Printf("Rollover occurred!\n")
+					timesAtCheckPoint++
+				}
+
 				currentPosition -= TOTAL_DIAL_POSITIONS
 			}
 		}
