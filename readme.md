@@ -21,3 +21,7 @@ For second part, we have to find factors of length of each number, split number 
 We have to find a maximum number that can be formed by digits in a string - in first part, `length` of number is 2, in second part - 12. To solve this, we iterate over a range of `0..length`, finding a maximum digit for each position. On each iteration, we are starting from the previous maximum digit index and cutting a tail of the string, leaving enough characters to fill remaining positions.
 
 First, I wanted implement a solution for 2, but then I realized that second part will most probably require solution for arbitraty length, so I implemented it right away. Pretty easy.
+
+### Day 4
+
+We have to iterate over a grid of `.` and `@` characters, and counting those `@`, that have no more than 4 adjacent `@` characters (horizontally, vertically and diagonally). Done via nested loops.
